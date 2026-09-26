@@ -1,0 +1,7 @@
+import Dexie from 'dexie';
+export const db=new Dexie('3adat'); db.version(1).stores({habits:'id,categoryId,active,createdAt',categories:'id,name',completions:'[habitId+date],habitId,date',dailyNotes:'date',settings:'key'});
+export const defaults=[['health','Health','#5b8c6f'],['study','Study','#516fa5'],['personal','Personal','#a56b9a'],['work','Work','#bd824e'],['other','Other','#718096']];
+export async function seed(){if(await db.categories.count())return; await db.transaction('rw',db.categories,db.settings,async()=>{await db.categories.bulkAdd(defaults.map(([id,name,color])=>({id,name,color})));await db.settings.bulkAdd([{key:'language',value:'en'},{key:'theme',value:'system'}])})}
+export const dateKey=(d=new Date())=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+export async function backup(){return {version:1,exportedAt:new Date().toISOString(),habits:await db.habits.toArray(),categories:await db.categories.toArray(),completions:await db.completions.toArray(),dailyNotes:await db.dailyNotes.toArray(),settings:await db.settings.toArray()}}
+export async function restore(data){for(const k of ['habits','categories','completions','dailyNotes','settings'])if(!Array.isArray(data[k]))throw Error('Invalid backup');await db.transaction('rw',db.tables,async()=>{for(const t of db.tables){await t.clear();const rows=data[t.name]||[];if(rows.length)await t.bulkAdd(rows)}})}

@@ -1,0 +1,44 @@
+# Dependencies and production output
+node_modules/
+dist/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Local app data, exports, and personal backups
+outputs/
+work/
+backups/
+exports/
+*.backup.json
+*backup*.json
+*export*.json
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.cache
+.cache/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
